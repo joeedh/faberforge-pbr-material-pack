@@ -54,6 +54,8 @@ def main():
             "subject": meta.get("subject"),
             "profile": meta.get("profile"),
             "model": meta.get("model"),
+            # which pbrgen prompt template wrapped the subject: "default" or "no-repeat"
+            "prompt": meta.get("prompt", "default"),
             "width": albedo["width"],
             "height": albedo["height"],
             "tileable": True,

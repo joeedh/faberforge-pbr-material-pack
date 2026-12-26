@@ -1,0 +1,7 @@
+{
+  "title": "Dirt",
+  "subject": "bare brown garden dirt seen from directly above: loose crumbly soil with small clods, a few small pebbles and grit, slight color variation from dry light brown to darker moist patches, a few tiny twigs and root fragments, no plants",
+  "model": "gemini-3-pro-image",
+  "profile": "dirt",
+  "prompt": "no-repeat"
+}

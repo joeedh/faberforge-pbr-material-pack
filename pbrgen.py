@@ -27,12 +27,22 @@ Physically plausible base color only. Rich high-frequency surface detail.
 No text, no watermark, no border, no objects. Square image. The left/right and top/bottom
 edges must wrap seamlessly."""
 
+# Asking for wrap-around edges sometimes makes the model draw one small tile repeated
+# across the frame. This variant asks for one unrepeated patch; pbrgen makes it tile.
+PROMPT_NO_REPEAT = """PBR albedo texture of {subject}.
+Orthographic top-down view, perfectly flat surface filling the whole frame, no perspective.
+One continuous, unique patch of surface: no repetition, no grid, no mirrored or copied areas.
+Even scale and density of detail across the whole frame, without large bright or dark patches.
+Flat, even, diffuse lighting: no shadows, no highlights, no specular reflections, no vignette.
+Physically plausible base color only. Rich high-frequency surface detail.
+No text, no watermark, no border, no objects. Square image."""
 
-def generate_albedo(subject: str, key: str) -> Image.Image:
+
+def generate_albedo(subject: str, key: str, prompt: str = PROMPT) -> Image.Image:
     client = genai.Client(api_key=key)
     resp = client.models.generate_content(
         model=MODEL,
-        contents=PROMPT.format(subject=subject),
+        contents=prompt.format(subject=subject),
         config=types.GenerateContentConfig(
             response_modalities=["IMAGE"],
             image_config=types.ImageConfig(aspect_ratio="1:1", image_size="2K"),
@@ -285,6 +295,8 @@ SURFACES = {
     "moss": dict(weights=(0.5, 0.35, 0.15), rough=(0.98, 0.9), strength=6, ao=0.65),
     # Tuft tops are bright, gaps between tufts dark; fibres scatter light.
     "carpet": dict(weights=(0.6, 0.3, 0.1), scale=0.8, rough=(0.99, 0.93), strength=5, ao=0.55),
+    # Dry light clods and pebbles sit above dark crevices; damp dark soil is a little smoother.
+    "dirt": dict(weights=(0.4, 0.4, 0.2), scale=1.2, rough=(0.82, 0.96), strength=8, ao=0.65),
     # Lit blades sit on top of shadowed soil; waxy blades have some sheen.
     "grass": dict(weights=(0.55, 0.35, 0.1), rough=(0.9, 0.55), strength=8, ao=0.7),
 }
@@ -510,6 +522,8 @@ def main():
     ap.add_argument("outdir", nargs="?", help="default: out/<subject as a slug>")
     ap.add_argument("--size", type=int, default=2048, help="length of the longer side")
     ap.add_argument("--albedo", help="reuse an existing albedo instead of calling Gemini")
+    ap.add_argument("--no-repeat", action="store_true",
+                    help="don't ask the model for wrapping edges (use if it draws a repeated tile)")
     ap.add_argument("--profile", choices=PROFILES, default="metal", help="how to derive the other maps")
     args = ap.parse_args()
 
@@ -520,7 +534,7 @@ def main():
     if args.albedo:
         img = Image.open(args.albedo).convert("RGB")
     else:
-        img = generate_albedo(args.subject, key)
+        img = generate_albedo(args.subject, key, PROMPT_NO_REPEAT if args.no_repeat else PROMPT)
         img.save(out / "raw_gemini.png")
     albedo = find_repeat(np.asarray(img, dtype=np.float32) / 255.0)
     tiles = wraps(albedo)
@@ -564,6 +578,7 @@ def main():
     if not args.albedo or "subject" not in meta:
         meta["subject"] = args.subject
         meta["model"] = MODEL
+        meta["prompt"] = "no-repeat" if args.no_repeat else "default"
     meta["profile"] = args.profile
     meta_path.write_text(json.dumps(meta, indent=2) + "\n")
 

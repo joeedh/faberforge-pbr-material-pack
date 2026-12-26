@@ -11,7 +11,7 @@
       "file": "LICENSE"
     }
   },
-  "count": 12,
+  "count": 13,
   "sets": [
     {
       "id": "asphalt",
@@ -19,6 +19,7 @@
       "subject": "medium-aged asphalt road surface: dark grey bitumen faded by sun, densely packed small angular grey and tan aggregate stones partly exposed, fine grit, a few hairline cracks, no road markings",
       "profile": "asphalt",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -112,6 +113,7 @@
       "subject": "red clay brick wall in running bond: rows of rectangular bricks with natural color variation (red, orange, dark brown, a few burnt dark bricks), slightly worn edges, recessed light grey mortar joints of even width. Bricks run horizontally, about 8 courses tall and 4 bricks wide across the image so the pattern repeats exactly at the edges",
       "profile": "brick",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 1882,
       "tileable": true,
@@ -205,6 +207,7 @@
       "subject": "close-up of beige-grey cut-pile wall-to-wall carpet seen from above: dense twisted yarn tufts with fine fiber detail, subtle heather color variation",
       "profile": "carpet",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -298,6 +301,7 @@
       "subject": "poured concrete surface: medium grey cement with fine sand texture, small air pores and pinholes, subtle mottled tone variation, faint trowel marks, a few tiny exposed aggregate specks",
       "profile": "concrete",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -386,11 +390,106 @@
       }
     },
     {
+      "id": "dirt",
+      "title": "Dirt",
+      "subject": "bare brown garden dirt seen from directly above: loose crumbly soil with small clods, a few small pebbles and grit, slight color variation from dry light brown to darker moist patches, a few tiny twigs and root fragments, no plants",
+      "profile": "dirt",
+      "model": "gemini-3-pro-image",
+      "prompt": "no-repeat",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/dirt/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/dirt/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/dirt/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/dirt/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/dirt/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/dirt/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/dirt/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/dirt/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/dirt/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
       "id": "fish_scales",
       "title": "Fish scales",
       "subject": "fish skin with overlapping cycloid scales in regular diagonal rows: silver-grey scales with a darker edge on each scale, subtle bluish-green tint, each scale slightly domed",
       "profile": "scales",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -484,6 +583,7 @@
       "subject": "lawn grass seen from directly above: dense green grass blades of varied length and direction, mixed green and some yellowed blades, glimpses of dark soil between them",
       "profile": "grass",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -577,6 +677,7 @@
       "subject": "heavy deeply furrowed old oak or pine tree bark: thick vertical ridges and plates of brown-grey bark separated by deep dark fissures, rough fibrous texture, running vertically",
       "profile": "bark_heavy",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -670,6 +771,7 @@
       "subject": "light smooth-ish tree bark such as young beech or birch-like grey bark: fairly smooth grey-brown surface with shallow horizontal lenticels, fine vertical striations and slight wrinkles, a little lichen",
       "profile": "bark_light",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -763,6 +865,7 @@
       "subject": "dense green cushion moss carpet seen from above: tightly packed tiny leafy moss shoots in varied greens with yellow-green tips and dark shadowed hollows",
       "profile": "moss",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -856,6 +959,7 @@
       "subject": "dry smooth rounded river pebbles packed tightly together, varied sizes from 2 to 8 cm, grey, beige, tan, slate and a few reddish stones, with small dark gaps between them",
       "profile": "stones",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -949,6 +1053,7 @@
       "subject": "heavily rusted steel plate: orange-brown iron oxide, flaking scale, pitting, dark corrosion, with a few patches of exposed grey bare steel",
       "profile": "metal",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,
@@ -1042,6 +1147,7 @@
       "subject": "sierra nevada granite",
       "profile": "rock",
       "model": "gemini-3-pro-image",
+      "prompt": "default",
       "width": 2048,
       "height": 2048,
       "tileable": true,

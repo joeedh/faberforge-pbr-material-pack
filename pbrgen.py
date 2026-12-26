@@ -8,6 +8,7 @@ Usage: python pbrgen.py "rusted steel plate" [out/rust] [--profile metal|stones|
 
 import argparse
 import io
+import json
 import re
 import sys
 from pathlib import Path
@@ -556,6 +557,16 @@ def main():
         for j in range(2):
             prev.paste(tile, (i * tw, j * th))
     prev.save(out / "preview_tiled.png")
+    # Record how the set was made, for catalog.py. Re-deriving from an existing albedo
+    # keeps the subject that generated it.
+    meta_path = out / "meta.json"
+    meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+    if not args.albedo or "subject" not in meta:
+        meta["subject"] = args.subject
+        meta["model"] = MODEL
+    meta["profile"] = args.profile
+    meta_path.write_text(json.dumps(meta, indent=2) + "\n")
+
     print("wrote", sorted(p.name for p in out.iterdir()))
 
 

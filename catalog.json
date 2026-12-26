@@ -1,0 +1,1133 @@
+{
+  "name": "texai PBR texture sets",
+  "generator": "pbrgen.py (albedo from Gemini; other maps derived from the albedo)",
+  "license": {
+    "textures": {
+      "spdx": "CC0-1.0",
+      "file": "LICENSE-CC0"
+    },
+    "code": {
+      "spdx": "MIT",
+      "file": "LICENSE"
+    }
+  },
+  "count": 12,
+  "sets": [
+    {
+      "id": "asphalt",
+      "title": "Medium-aged asphalt",
+      "subject": "medium-aged asphalt road surface: dark grey bitumen faded by sun, densely packed small angular grey and tan aggregate stones partly exposed, fine grit, a few hairline cracks, no road markings",
+      "profile": "asphalt",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/asphalt/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/asphalt/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/asphalt/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/asphalt/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/asphalt/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/asphalt/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/asphalt/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/asphalt/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/asphalt/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "brick",
+      "title": "Brick masonry",
+      "subject": "red clay brick wall in running bond: rows of rectangular bricks with natural color variation (red, orange, dark brown, a few burnt dark bricks), slightly worn edges, recessed light grey mortar joints of even width. Bricks run horizontally, about 8 courses tall and 4 bricks wide across the image so the pattern repeats exactly at the edges",
+      "profile": "brick",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 1882,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/brick/albedo.png",
+          "width": 2048,
+          "height": 1882,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/brick/normal.png",
+          "width": 2048,
+          "height": 1882,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/brick/height.png",
+          "width": 2048,
+          "height": 1882,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/brick/roughness.png",
+          "width": 2048,
+          "height": 1882,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/brick/metallic.png",
+          "width": 2048,
+          "height": 1882,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/brick/ao.png",
+          "width": 2048,
+          "height": 1882,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/brick/orm.png",
+          "width": 2048,
+          "height": 1882,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/brick/preview_tiled.png",
+          "width": 2048,
+          "height": 1882,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/brick/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "carpet",
+      "title": "Carpet",
+      "subject": "close-up of beige-grey cut-pile wall-to-wall carpet seen from above: dense twisted yarn tufts with fine fiber detail, subtle heather color variation",
+      "profile": "carpet",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/carpet/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/carpet/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/carpet/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/carpet/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/carpet/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/carpet/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/carpet/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/carpet/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/carpet/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "concrete",
+      "title": "Concrete",
+      "subject": "poured concrete surface: medium grey cement with fine sand texture, small air pores and pinholes, subtle mottled tone variation, faint trowel marks, a few tiny exposed aggregate specks",
+      "profile": "concrete",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/concrete/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/concrete/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/concrete/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/concrete/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/concrete/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/concrete/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/concrete/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/concrete/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/concrete/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "fish_scales",
+      "title": "Fish scales",
+      "subject": "fish skin with overlapping cycloid scales in regular diagonal rows: silver-grey scales with a darker edge on each scale, subtle bluish-green tint, each scale slightly domed",
+      "profile": "scales",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/fish_scales/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/fish_scales/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/fish_scales/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/fish_scales/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/fish_scales/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/fish_scales/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/fish_scales/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/fish_scales/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/fish_scales/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "grass",
+      "title": "Grass",
+      "subject": "lawn grass seen from directly above: dense green grass blades of varied length and direction, mixed green and some yellowed blades, glimpses of dark soil between them",
+      "profile": "grass",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/grass/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/grass/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/grass/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/grass/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/grass/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/grass/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/grass/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/grass/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/grass/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "heavy_tree_bark",
+      "title": "Heavy tree bark",
+      "subject": "heavy deeply furrowed old oak or pine tree bark: thick vertical ridges and plates of brown-grey bark separated by deep dark fissures, rough fibrous texture, running vertically",
+      "profile": "bark_heavy",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/heavy_tree_bark/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/heavy_tree_bark/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/heavy_tree_bark/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/heavy_tree_bark/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/heavy_tree_bark/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/heavy_tree_bark/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/heavy_tree_bark/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/heavy_tree_bark/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/heavy_tree_bark/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "light_tree_bark",
+      "title": "Light tree bark",
+      "subject": "light smooth-ish tree bark such as young beech or birch-like grey bark: fairly smooth grey-brown surface with shallow horizontal lenticels, fine vertical striations and slight wrinkles, a little lichen",
+      "profile": "bark_light",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/light_tree_bark/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/light_tree_bark/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/light_tree_bark/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/light_tree_bark/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/light_tree_bark/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/light_tree_bark/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/light_tree_bark/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/light_tree_bark/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/light_tree_bark/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "moss",
+      "title": "Moss",
+      "subject": "dense green cushion moss carpet seen from above: tightly packed tiny leafy moss shoots in varied greens with yellow-green tips and dark shadowed hollows",
+      "profile": "moss",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/moss/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/moss/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/moss/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/moss/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/moss/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/moss/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/moss/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/moss/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/moss/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "pebbles",
+      "title": "River pebbles",
+      "subject": "dry smooth rounded river pebbles packed tightly together, varied sizes from 2 to 8 cm, grey, beige, tan, slate and a few reddish stones, with small dark gaps between them",
+      "profile": "stones",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/pebbles/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/pebbles/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/pebbles/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/pebbles/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/pebbles/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/pebbles/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/pebbles/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/pebbles/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/pebbles/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "rust",
+      "title": "Rusted steel",
+      "subject": "heavily rusted steel plate: orange-brown iron oxide, flaking scale, pitting, dark corrosion, with a few patches of exposed grey bare steel",
+      "profile": "metal",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/rust/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/rust/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/rust/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/rust/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/rust/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/rust/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/rust/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/rust/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/rust/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    },
+    {
+      "id": "sierra_nevada_granite",
+      "title": "Sierra Nevada granite",
+      "subject": "sierra nevada granite",
+      "profile": "rock",
+      "model": "gemini-3-pro-image",
+      "width": 2048,
+      "height": 2048,
+      "tileable": true,
+      "maps": {
+        "albedo": {
+          "file": "out/sierra_nevada_granite/albedo.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "sRGB",
+          "description": "Base color"
+        },
+        "normal": {
+          "file": "out/sierra_nevada_granite/normal.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Tangent-space normal, OpenGL convention (+Y up); flip green for DirectX"
+        },
+        "height": {
+          "file": "out/sierra_nevada_granite/height.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Displacement, 0 = lowest, 1 = highest"
+        },
+        "roughness": {
+          "file": "out/sierra_nevada_granite/roughness.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Roughness, 0 = mirror, 1 = fully rough"
+        },
+        "metallic": {
+          "file": "out/sierra_nevada_granite/metallic.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Metalness, 0 = dielectric, 1 = metal"
+        },
+        "ao": {
+          "file": "out/sierra_nevada_granite/ao.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 1,
+          "bit_depth": 16,
+          "color_space": "linear",
+          "description": "Ambient occlusion, 1 = unoccluded"
+        },
+        "orm": {
+          "file": "out/sierra_nevada_granite/orm.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "color_space": "linear",
+          "description": "Packed R = AO, G = roughness, B = metallic (glTF / Unreal)"
+        }
+      },
+      "extras": {
+        "preview_tiled": {
+          "file": "out/sierra_nevada_granite/preview_tiled.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Albedo repeated 2x2, for checking seams"
+        },
+        "raw_gemini": {
+          "file": "out/sierra_nevada_granite/raw_gemini.png",
+          "width": 2048,
+          "height": 2048,
+          "channels": 3,
+          "bit_depth": 8,
+          "description": "Unprocessed image from the model, before tiling and delighting"
+        }
+      }
+    }
+  ]
+}
